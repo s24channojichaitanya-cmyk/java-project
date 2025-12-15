@@ -1,0 +1,118 @@
+import java.util.Scanner;
+
+public class OnlineVotingSystem {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Candidates
+        String[] candidates = {"Candidate A", "Candidate B", "Candidate C"};
+        int[] votes = {0, 0, 0};
+
+        // Voters
+        String[] voterIds = {"V101", "V102", "V103", "V104"};
+        boolean[] hasVoted = {false, false, false, false};
+
+        System.out.println("----- ONLINE VOTING SYSTEM -----");
+
+        while (true) {
+            System.out.println("\n1. Cast Vote");
+            System.out.println("2. View Results");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine(); // clear buffer
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter your Voter ID: ");
+                    String voterId = sc.nextLine();
+
+                    int voterIndex = -1;
+                    for (int i = 0; i < voterIds.length; i++) {
+                        if (voterIds[i].equals(voterId)) {
+                            voterIndex = i;
+                            break;
+                        }
+                    }
+
+                    if (voterIndex == -1) {
+                        System.out.println("Invalid Voter ID!");
+                        break;
+                    }
+
+                    if (hasVoted[voterIndex]) {
+                        System.out.println("You have already voted!");
+                        break;
+                    }
+
+                    System.out.println("\nChoose a candidate:");
+                    for (int i = 0; i < candidates.length; i++) {
+                        System.out.println((i + 1) + ". " + candidates[i]);
+                    }
+
+                    System.out.print("Enter your vote: ");
+                    int vote = sc.nextInt();
+
+                    if (vote < 1 || vote > candidates.length) {
+                        System.out.println("Invalid choice!");
+                    } else {
+                        votes[vote - 1]++;
+                        hasVoted[voterIndex] = true;
+                        System.out.println("Vote cast successfully!");
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("\n----- VOTING RESULTS -----");
+                    for (int i = 0; i < candidates.length; i++) {
+                        System.out.println(candidates[i] + ": " + votes[i] + " votes");
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Thank you for using Online Voting System!");
+                    System.exit(0);
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+}
+
+----- ONLINE VOTING SYSTEM -----
+
+1. Cast Vote
+2. View Results
+3. Exit
+Enter your choice: 1
+Enter your Voter ID: V101
+
+Choose a candidate:
+1. Candidate A
+2. Candidate B
+3. Candidate C
+Enter your vote: 1
+Vote cast successfully!
+
+1. Cast Vote
+2. View Results
+3. Exit
+Enter your choice: 2
+
+----- VOTING RESULTS -----
+Candidate A: 1 votes
+Candidate B: 0 votes
+Candidate C: 0 votes
+
+1. Cast Vote
+2. View Results
+3. Exit
+Enter your choice: 3
+Thank you for using Online Voting System!
+
+=== Code Execution Successful ===
